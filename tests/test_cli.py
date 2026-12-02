@@ -209,6 +209,74 @@ class MaxPorDiaTest(unittest.TestCase):
         self.assertNotIn("nada a recuperar", texto)
 
 
+class JanelaDoPublishTest(unittest.TestCase):
+    """`--janela 12-24`: story só sai de 12h à meia-noite de Brasília."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.state = os.path.join(self.dir.name, "published.json")
+        self.fila = os.path.join(self.dir.name, "stories.yaml")
+        with open(self.fila, "w", encoding="utf-8") as handle:
+            handle.write(
+                "- id: teste-1\n"
+                "  media_type: STORIES\n"
+                "  url: https://media.example/foto.jpg\n"
+            )
+
+    def _rodar(self, hora, minuto=0, *extra):
+        from datetime import datetime as real, timedelta, timezone
+
+        momento = real(2026, 12, 2, hora, minuto, tzinfo=timezone(timedelta(hours=-3)))
+
+        class Relogio(real):
+            @classmethod
+            def now(cls, tz=None):
+                return momento.astimezone(tz) if tz else momento.replace(tzinfo=None)
+
+        saida = io.StringIO()
+        with mock.patch("poster.cli.datetime", Relogio), \
+                mock.patch("poster.cli._dormir") as dormir, \
+                contextlib.redirect_stdout(saida):
+            codigo = main([
+                "publish", "--dry-run", "--queue", self.fila, "--state", self.state,
+                "--media-type", "STORIES", "--janela", "12-24", *extra,
+            ])
+        return codigo, saida.getvalue(), dormir
+
+    def test_dentro_da_janela_publica(self):
+        codigo, texto, dormir = self._rodar(15, 30)
+
+        self.assertEqual(codigo, EXIT_OK)
+        self.assertIn("escolhido: teste-1", texto)
+        dormir.assert_not_called()
+
+    def test_depois_da_meia_noite_nao_publica(self):
+        codigo, texto, _ = self._rodar(0, 40)
+
+        self.assertEqual(codigo, EXIT_NOTHING)
+        self.assertIn("não publico agora", texto)
+        self.assertNotIn("escolhido:", texto)
+
+    def test_pouco_antes_das_12h_espera_e_publica(self):
+        codigo, texto, _ = self._rodar(11, 20)
+
+        self.assertEqual(codigo, EXIT_OK)
+        self.assertIn("espero 40 min", texto)
+        self.assertIn("escolhido: teste-1", texto)
+
+    def test_muito_antes_das_12h_desiste(self):
+        codigo, texto, _ = self._rodar(9, 0)
+
+        self.assertEqual(codigo, EXIT_NOTHING)
+        self.assertIn("abre só em 180 min", texto)
+
+    def test_espera_maxima_configuravel(self):
+        codigo, _, _ = self._rodar(9, 0, "--espera-max-min", "200")
+
+        self.assertEqual(codigo, EXIT_OK)
+
+
 class FilaDeStoriesBase(unittest.TestCase):
     """Fila de três fotos de story e a publicação trocada por um dublê."""
 

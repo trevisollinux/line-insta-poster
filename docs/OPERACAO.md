@@ -232,12 +232,22 @@ silêncio não é algo em que se confie sem conferência independente.
 **Consequência prática:** o horário no cron é de *disparo*, não de publicação.
 Os horários estão adiantados cerca de 4h para compensar:
 
-- `34 11 * * *` → dispara 08h34 BRT → story sai entre 11h54 e 14h
-- `34 15 * * *` → dispara 12h34 BRT → story sai entre 15h54 e 18h
+- `44 11 * * *` → dispara 08h44 BRT → story sai entre 12h04 e 14h08
+- `44 15 * * *` → dispara 12h44 BRT → story sai entre 16h04 e 18h08
+- `44 19 * * *` → dispara 16h44 BRT → story sai entre 20h04 e 22h08
 
-Os dois caem na tarde, que é a faixa que rende nos dados (323 views contra 141
-da noite). O intervalo de 4h entre eles é requisito: a dispersão da entrega é
-de 2h04, e com menos que isso o segundo story poderia sair antes do primeiro.
+**Regra desde 02/12: três stories por dia, só entre 12h e meia-noite.** A
+agenda acima é a mira; a regra é a trava `janela: '12-24'` que o publish
+aplica nos stories automáticos e na recuperação. Disparo que chegue antes das
+12h espera a janela abrir (até 90 min, `--espera-max-min`); disparo que chegue
+depois da meia-noite não publica. O teto `max_por_dia: '3'` vale nos dois
+workflows, então recuperação + disparo atrasado nunca somam quatro.
+
+O intervalo de 4h entre os disparos é requisito: a dispersão da entrega é de
+2h04, e com menos que isso um story poderia sair antes do anterior. Há teste
+conferindo que disparo + atraso (3h20 a 5h24) cabe inteiro na janela.
+
+O disparo manual (*Publicar Stories*) não tem a trava: é decisão de quem clica.
 
 O minuto 34 é hipótese não confirmada: as execuções medidas estavam todas em
 minuto 00, o mais disputado da hora, e um minuto quebrado deve cair fora do
@@ -271,7 +281,7 @@ algo parou.
 ### O aviso de fila acabando
 
 O mesmo workflow do vigia confere quantas fotos ainda podem sair e abre issue
-quando restam **4 ou menos** — dois dias de folga no ritmo de dois por dia.
+quando restam **6 ou menos** — dois dias de folga no ritmo de três por dia.
 
 Por que antes e não depois: com a fila seca, o vigia normal passa a abrir uma
 issue por dia dizendo que o story não saiu, todo dia, até alguém abastecer.
@@ -310,8 +320,8 @@ O intervalo começou em 21 dias e foi baixado para 14 no mesmo dia: com 21, a
 primeira liberação só vinha em 10/10 e o perfil ficaria uma semana sem story.
 Voltou a 21 em 12/11: com 14, o mesmo grupo de umas 30 fotos girava em ciclo
 fixo de duas semanas (dez delas já tinham saído 4 vezes) e os stories ficaram
-com cara de reprise. Com o acervo de 46 fotos e 2 stories por dia, 21 dias fica
-no limite — dias sem foto nova elegível podem sair sem story automático.
+com cara de reprise. Com o acervo de 46 fotos e 3 stories por dia, 21 dias fica
+além do limite — dias sem foto nova elegível podem sair sem story automático.
 Para mudar o intervalo, troque o número nos dois workflows. Para desligar, `'0'`.
 
 ### Testar o alarme
@@ -331,18 +341,17 @@ com um story só. O vigia percebe e avisa — mas avisar não publica, e automa�
 que depende de alguém abrir o Actions no fim do dia não é automação.
 
 O workflow **Recuperar story do dia** dispara às 18h BRT (cron `0 21 * * *`) e
-publica **só se o dia estiver devendo**: se já saíram os dois, ele sai sem
+publica **só se o dia estiver devendo**: se já saíram os três, ele sai sem
 fazer nada. O limite vem de `max_por_dia`, que a fila do publish respeita.
 
 Mora em arquivo separado de propósito. O vigia lê os horários de
 `publicar-stories-auto.yml` para saber quantos stories o dia devia ter; um
-terceiro cron ali dentro o faria cobrar três por dia, todo dia — o alarme
+cron a mais ali dentro o faria cobrar um story a mais por dia, todo dia — o alarme
 viraria ruído diário, que é o defeito que ele existe para não ter. Há teste
 ligando o limite da recuperação ao tamanho daquela agenda.
 
-Com o atraso de 3h20 a 5h24, a recuperação sai à noite. Hora ruim é melhor que
-hora nenhuma. Se passar da meia-noite, ela conta para o dia seguinte — é o
-preço de não haver horário confiável.
+Com o atraso de 3h20 a 5h24, a recuperação roda entre 21h20 e 23h24. Se
+passar da meia-noite, a janela 12-24 a segura e ela não publica.
 
 ### O GitHub desativa cron parado — e o heartbeat
 

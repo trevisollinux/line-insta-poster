@@ -23,6 +23,7 @@ import dataclasses
 import os
 import random
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -55,6 +56,9 @@ from .token import refresh_long_lived_token, token_info, update_repo_secret
 EXIT_OK = 0
 EXIT_FAIL = 1
 EXIT_NOTHING = 2
+
+# Trocável nos testes: a espera pela janela não pode dormir de verdade lá.
+_dormir = time.sleep
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
@@ -122,9 +126,36 @@ def cmd_publish(args: argparse.Namespace) -> int:
     seed = env_str("IG_SELECTION_SEED")
     formatos = tuple(t for t in (args.media_type or "").upper().split(",") if t)
 
+    # Faixa de horário: story só vai ao ar dentro dela. O cron do GitHub atrasa
+    # de 3h20 a 5h24 e já passou disso; sem esta trava, um disparo atrasado
+    # publicaria de madrugada. Cedo demais (até --espera-max-min antes), espera
+    # a janela abrir — perder o story por minutos seria pior. Depois do fim,
+    # desiste: o dia seguinte tem os horários dele.
+    if args.janela:
+        try:
+            inicio, fim = vigia.ler_janela(args.janela)
+        except ValueError as exc:
+            alert(str(exc), webhook=config.alert_webhook)
+            return EXIT_FAIL
+        local = datetime.now(timezone(timedelta(hours=vigia.BRT_OFFSET)))
+        espera = vigia.minutos_ate_a_janela(local, inicio, fim)
+        faixa = f"{inicio:02d}h-{fim:02d}h"
+        if espera is None or espera > args.espera_max_min:
+            motivo = "já passou do fim" if espera is None else f"abre só em {espera} min"
+            print(f"são {local:%H:%M} e a janela {faixa} {motivo} — não publico agora")
+            write_summary(
+                "### Instagram — fora da janela\n\n"
+                f"Disparo às {local:%H:%M}; story só sai entre {faixa}."
+            )
+            return EXIT_NOTHING
+        if espera:
+            print(f"são {local:%H:%M}; espero {espera} min a janela {faixa} abrir")
+            if not config.dry_run:
+                _dormir(espera * 60)
+
     # A execução de recuperação existe para o dia que perdeu um horário — não
     # para acrescentar publicação em dia normal. Sem este limite, ela viraria
-    # um terceiro story diário calado, em cima do horário pior de todos.
+    # um story a mais calado, em cima do horário pior de todos.
     if args.max_por_dia > 0:
         agora = datetime.now(timezone.utc)
         ja_saiu = vigia.publicados_hoje(
@@ -1123,6 +1154,17 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=0,
         help="não publica se o dia já tiver este tanto (0 = sem limite)",
+    )
+    publish.add_argument(
+        "--janela",
+        default="",
+        help="só publica nesta faixa de hora de Brasília, ex. 12-24 (vazio = qualquer hora)",
+    )
+    publish.add_argument(
+        "--espera-max-min",
+        type=int,
+        default=90,
+        help="se a janela ainda não abriu, espera até este tanto de minutos",
     )
     publish.add_argument(
         "--repetir-apos-dias",

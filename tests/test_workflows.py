@@ -421,12 +421,16 @@ class HorarioDosStoriesTest(unittest.TestCase):
     """
 
     # Horários de DISPARO, adiantados ~4h porque o cron deste repositório
-    # atrasa de 3h20 a 5h24. O story sai entre 11h54-14h e 15h54-18h.
-    DISPAROS_BRT = {(8, 34), (12, 34)}
+    # atrasa de 3h20 a 5h24. O story sai entre 12h04-14h08, 16h04-18h08 e
+    # 20h04-22h08.
+    DISPAROS_BRT = {(8, 44), (12, 44), (16, 44)}
+    # Atraso medido do agendador, em minutos.
+    ATRASO_MIN, ATRASO_MAX = 200, 324
+    AUTO = os.path.join(RAIZ, ".github", "workflows", "publicar-stories-auto.yml")
+    RECUPERAR = os.path.join(RAIZ, ".github", "workflows", "recuperar-stories.yml")
 
     def test_os_crons_caem_nos_horarios_combinados(self):
-        caminho = os.path.join(RAIZ, ".github", "workflows", "publicar-stories-auto.yml")
-        agenda = _gatilhos(_carregar(caminho)).get("schedule") or []
+        agenda = _gatilhos(_carregar(self.AUTO)).get("schedule") or []
 
         disparos = set()
         for entrada in agenda:
@@ -435,3 +439,36 @@ class HorarioDosStoriesTest(unittest.TestCase):
             disparos.add(((int(hora) - 3) % 24, int(minuto)))
 
         self.assertEqual(disparos, self.DISPAROS_BRT)
+
+    def test_a_entrega_cabe_inteira_na_janela_da_tarde(self):
+        """Story só de 12h à meia-noite: disparo + atraso tem de cair lá dentro,
+        do atraso mais curto ao mais longo já medido."""
+        from poster.vigia import JANELA_STORIES, ler_janela
+
+        inicio, fim = ler_janela(JANELA_STORIES)
+        for hora, minuto in self.DISPAROS_BRT:
+            disparo = hora * 60 + minuto
+            with self.subTest(disparo=f"{hora:02d}h{minuto:02d}"):
+                self.assertGreaterEqual(disparo + self.ATRASO_MIN, inicio * 60)
+                self.assertLess(disparo + self.ATRASO_MAX, fim * 60)
+
+    def test_disparos_afastados_o_bastante_para_manter_a_ordem(self):
+        disparos = sorted(h * 60 + m for h, m in self.DISPAROS_BRT)
+        for a, b in zip(disparos, disparos[1:]):
+            self.assertGreater(b - a, self.ATRASO_MAX - self.ATRASO_MIN)
+
+    def test_a_quantidade_bate_com_o_vigia(self):
+        from poster.vigia import STORIES_POR_DIA
+
+        self.assertEqual(len(self.DISPAROS_BRT), STORIES_POR_DIA)
+
+    def test_auto_e_recuperacao_travam_a_janela_e_o_teto(self):
+        """A agenda é mira; a regra é a janela no publish. Sem ela, um cron
+        mais atrasado que o medido publicaria de madrugada."""
+        from poster.vigia import JANELA_STORIES, STORIES_POR_DIA
+
+        for caminho, job in ((self.AUTO, "publicar"), (self.RECUPERAR, "recuperar")):
+            com = _carregar(caminho)["jobs"][job]["with"]
+            with self.subTest(workflow=os.path.basename(caminho)):
+                self.assertEqual(com.get("janela"), JANELA_STORIES)
+                self.assertEqual(int(com.get("max_por_dia", 0)), STORIES_POR_DIA)

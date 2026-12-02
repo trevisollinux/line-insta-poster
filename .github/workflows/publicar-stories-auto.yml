@@ -20,28 +20,32 @@ on:
     # despertares), e o run só nasce no primeiro despertar depois do horário
     # marcado. Marcar 18h aqui publicava perto das 22h.
     #
-    # Por isso os horários estão adiantados ~4h em relação ao alvo:
-    #   08h34 BRT  →  story sai entre 11h54 e 14h00
-    #   12h34 BRT  →  story sai entre 15h54 e 18h00
+    # Regra (pedida em 02/12): story só entre 12h e meia-noite, três por dia.
     #
-    # Os dois cabem na tarde, que é a faixa que rende nos dados (tarde 323
-    # views contra 141 da noite). A agenda anterior (13h34 e 17h34) jogava o
-    # segundo para 20h54-23h, justamente a pior.
+    # Disparo + atraso precisa cair na janela inteira: o mais cedo possível é
+    # disparo + 3h20 ≥ 12h00, e o mais tarde, disparo + 5h24 < 24h00. Isso
+    # deixa disparos entre 08h40 e 18h35. Três, com 4h entre eles:
+    #   08h44 BRT  →  story sai entre 12h04 e 14h08
+    #   12h44 BRT  →  story sai entre 16h04 e 18h08
+    #   16h44 BRT  →  story sai entre 20h04 e 22h08
+    #
+    # Os horários são a mira; a REGRA mora no publish, com `janela: '12-24'`:
+    # disparo que chegue antes das 12h espera a janela abrir (até 90 min), e o
+    # que chegue depois da meia-noite não publica. O atraso medido não é
+    # promessa do GitHub — a trava é o que impede story de madrugada.
     #
     # As quatro horas entre um disparo e outro não são estética: a dispersão da
-    # entrega é de 2h04 (3h20 a 5h24). Com menos de 2h04 de intervalo, o
-    # segundo story poderia sair ANTES do primeiro, e a ordem importa — dentro
-    # do mesmo dia, o segundo story fica em ~84% do primeiro.
+    # entrega é de 2h04 (3h20 a 5h24). Com menos de 2h04 de intervalo, um story
+    # poderia sair ANTES do anterior, e a ordem importa — dentro do mesmo dia,
+    # o segundo story fica em ~84% do primeiro.
     #
     # São Paulo é UTC-3 fixo (sem horário de verão desde 2019), então é só
     # somar 3h — o cron não anda em outubro.
     #
-    # O minuto 34 é hipótese, não fato: as quatro execuções que medi estavam
-    # todas em minuto 00, o mais disputado da hora, e um minuto quebrado deve
-    # cair fora do pico. Pode ajudar, pode não mudar nada — os próximos dias
-    # dizem.
-    - cron: '34 11 * * *'  # 08h34 em Brasília
-    - cron: '34 15 * * *'  # 12h34 em Brasília
+    # Minuto quebrado (44) para fugir do pico do minuto 00 do agendador.
+    - cron: '44 11 * * *'  # 08h44 em Brasília
+    - cron: '44 15 * * *'  # 12h44 em Brasília
+    - cron: '44 19 * * *'  # 16h44 em Brasília
   workflow_dispatch:
     inputs:
       dry_run:
@@ -67,4 +71,9 @@ jobs:
       # ficar uma semana sem story esperando a primeira liberação; voltou a 21
       # em 12/11 porque o ciclo de 14 dias deixou os stories com cara de reprise.)
       repetir_apos_dias: '21'
+      # Só publica de 12h à meia-noite (ver os crons acima).
+      janela: '12-24'
+      # Teto do dia: a recuperação pode ter coberto um horário perdido antes
+      # de este disparo chegar; sem o teto, o dia ficaria com quatro.
+      max_por_dia: '3'
       dry_run: ${{ inputs.dry_run || 'false' }}

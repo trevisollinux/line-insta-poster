@@ -39,8 +39,8 @@ Se você não souber onde encaixa, deixe fora das pastas. Publica igual.
 
 ## Story: é só largar a foto
 
-Cada foto vira um story. Saem **dois por dia**, um de manhã/início da tarde e
-outro no meio da tarde. A ordem é a que o robô escolhe — não precisa numerar
+Cada foto vira um story. Saem **três por dia**, sempre entre o meio-dia e a
+meia-noite: um no começo da tarde, um no fim da tarde e um à noite. A ordem é a que o robô escolhe — não precisa numerar
 nada.
 
 Foto que já saiu não sai de novo.
