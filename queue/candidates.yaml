@@ -246,6 +246,47 @@
     window_median: 42.0
     window_size: 126
   media_path: media/2020-05-28-17846436650130594.jpg
+- id: 2018-06-17-17952943087026539
+  source_media_id: '17952943087026539'
+  permalink: https://www.instagram.com/p/BkISM7JgkbN/
+  published_at: '2018-06-17'
+  media_type: IMAGE
+  url: https://cdn.jsdelivr.net/gh/trevisollinux/line-insta-poster@main/media/2018-06-17-17952943087026539.jpg
+  source_media_url: https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/637276966_18560410228026539_990223363798110906_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_eui2=AeHGvXvDonz_CGfbFd9dpJaJaSL47XNRqCtpIvjtc1GoK5tg7Jo0oz8S04cP3AuPYgad5xkiewF8HuaZypgPjfId&_nc_ohc=-O-urACNtNUQ7kNvwGMfidc&_nc_oc=Adpj___UgXYLJkmXs1zZew7d0pHt32q5bMQl892d-TACNg7q-nGnOJkv_2rm9jo-51A&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=0lBr7SndT10jEyv8F3p6Ew&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQWuOuGO5wze7zqZwfOIjs404GwixcIRK0II56rqbatHfw&oe=6B15A596
+  caption: 'Mood! 🌌🌍🌎🌞 #fashion #instafashion #photooftheday #picoftheday #acessorios #feitonobrasil #handmade
+    #handcrafted #mood'
+  reviewed_price: false
+  weight: 5.0
+  metrics:
+    score: 9.05
+    like_count: 907
+    comments_count: 10
+    window_median: 108.0
+    window_size: 165
+  media_path: media/2018-06-17-17952943087026539.jpg
+- id: 2018-09-22-17981106115021470
+  source_media_id: '17981106115021470'
+  permalink: https://www.instagram.com/p/BoCN7S3AVFt/
+  published_at: '2018-09-22'
+  media_type: IMAGE
+  url: https://cdn.jsdelivr.net/gh/trevisollinux/line-insta-poster@main/media/2018-09-22-17981106115021470.jpg
+  source_media_url: https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/637727964_18560134861021470_837458537782884381_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_eui2=AeG_VM5SLoh-9o-O3pwhrmqLhbhatJe4_jGFuFq0l7j-Mc13nHUc_cnJQAE8mhmh74r3517QQJIBLX6qsqgZ8aK6&_nc_ohc=vBItSKhaCWoQ7kNvwFnv1Gy&_nc_oc=AdpDFdjXBu9aFTLQVUhJFtDVNvvaHC1nrwX6E7WysW9ktc5PfaZSnKyVs1hJlGUU4rs&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=b6OG6zWZpxcvP_2rBB319g&_nc_ct=RQgsPBUKFQIAAAA&oh=00_AQWFxEbSQLDyppNF-gaV9GXb7BvF1NG9mz7Mjo5Za8MIVg&oe=6B15B3C9
+  caption: 'Aquele mood preguiçoso 💫
+
+    @juniperfoxx
+
+
+    #fashion #instafashion #photooftheday #picoftheday #acessorios #feitonobrasil #handmade #handcrafted
+    #mood'
+  reviewed_price: false
+  weight: 5.0
+  metrics:
+    score: 8.34
+    like_count: 1098
+    comments_count: 4
+    window_median: 135.0
+    window_size: 159
+  media_path: media/2018-09-22-17981106115021470.jpg
 - id: 2023-05-26-17978647097191547
   source_media_id: '17978647097191547'
   permalink: https://www.instagram.com/reel/Cst88WmAD5c/
@@ -266,39 +307,3 @@
     window_median: 46.5
     window_size: 66
   media_path: media/2023-05-26-17978647097191547.mp4
-- id: 2023-05-20-17997666202888366
-  source_media_id: '17997666202888366'
-  permalink: https://www.instagram.com/reel/CseiXgAAO4-/
-  published_at: '2023-05-20'
-  media_type: REELS
-  url: https://cdn.jsdelivr.net/gh/trevisollinux/line-insta-poster@main/media/2023-05-20-17997666202888366.mp4
-  source_media_url: https://scontent-iad3-2.cdninstagram.com/o1/v/t2/f2/m82/AQMBLHSe9Yh6sBWhwxxdoiTlNVC92DmGTvI7PaudcoreCPiXCMpvviC4EjKhSaxM7AvDTymnLOMoyiTjloor567UjKhnmi4kvuVtCHw.mp4?_nc_cat=111&_nc_sid=5e9851&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=n8Fz7XAqANUQ7kNvwHc2s3q&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6NzExMTgxMjc3NDMxMjU4LCJhc3NldF9hZ2VfZGF5cyI6MTIyOSwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjkwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=e44081bf6a1d7806&_nc_vs=HBksFQIYT2lnX3hwdl9yZWVsc19wZXJtYW5lbnRfcHJvZC9GQTQwMzE3ODU0QzNGNTYzQjQ1MEFENzUwRjc2QTFBN192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HTTh0d1JURVJoWE9pRVFFQUV0WEtELUg0VDRPYnFfRUFBQUYVAgLIARIAKAAYABsCiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATEVAAAmtJfMtpm0wwIVAigCQzMsF0BWfdLxqfvnGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHX-B2XmnQEA&_nc_gid=_2q3HcFMxbcSOc2vV_Pg-w&edm=AM6HXa8EAAAA&_nc_zt=28&_nc_eui2=AeFMljbiA0eMhJkdwAhfyy3DH2XGexTdwEofZcZ7FN3ASiHWZsWgoHposHsJbnzDtuOS-7PvT34iHw7NHo3q_HZP&oh=00_AQPFkvweLtHSECLKHR92oLEfrT-bTyY0EKxGMEzO7oTNzw&oe=6AC05C1C
-  caption: 'Tour pela nossa Satchel Clássica P, o que cabe?
-
-    #tour #capcut #trend #bag #viral #reels #bolsa #couro #fashion #satchel'
-  reviewed_price: false
-  weight: 5.0
-  metrics:
-    score: 7.86
-    like_count: 190
-    comments_count: 20
-    window_median: 42.0
-    window_size: 74
-  media_path: media/2023-05-20-17997666202888366.mp4
-- id: 2023-01-04-18019218478482873
-  source_media_id: '18019218478482873'
-  permalink: https://www.instagram.com/reel/Cm-PsDvArh7/
-  published_at: '2023-01-04'
-  media_type: REELS
-  url: https://cdn.jsdelivr.net/gh/trevisollinux/line-insta-poster@main/media/2023-01-04-18019218478482873.mp4
-  source_media_url: https://scontent-iad3-1.cdninstagram.com/o1/v/t2/f2/m82/AQMjoNfXiEHGir9l6NednOzACWkTwBz6YCvnk5mW0Cx3QkLAdf7h-ooTR1rbJhl3DsoAcdOuhc4u5uBa_PFT16pQa90aZNA-0RJF0ho.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=F6AVnG_F6-AQ7kNvwEUUl-I&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTQ0MDc5NTk0OTc4MzgzMywiYXNzZXRfYWdlX2RheXMiOjEzNjYsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoyNiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=fa7c5e276abc5c8b&_nc_vs=HBksFQIYT2lnX3hwdl9yZWVsc19wZXJtYW5lbnRfcHJvZC9EMzQyN0NEMjNFQjZFMEYwMENFMEQ0NkJDNTUwNTY5MF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HTW96VFJNdDZSRkl1a1FJQUhhNzB4ZGVKQU54YnFfRUFBQUYVAgLIARIAKAAYABsCiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATEVAAAmsuy-rK6ZjwUVAigCQzMsF0A6EOVgQYk3GBJkYXNoX2Jhc2VsaW5lXzFfdjERAHX-B2XmnQEA&_nc_gid=ubpzRo9iFKqmU0wQ3HesGw&edm=AM6HXa8EAAAA&_nc_zt=28&_nc_eui2=AeFh4olttPu5ZYer-Puo4w1cSI-vWYB1cLRIj69ZgHVwtJ-tGrbwT0Cz-4Npe3qM-4NSdHeoM7JhTtRsC930RO_9&oh=00_AQNRgCRANHQ9XxMskhU_SVT_4UrL22xraa6uV5C-qGvl8w&oe=6AC05615
-  caption: 🤎🧡
-  reviewed_price: false
-  weight: 5.0
-  metrics:
-    score: 7.62
-    like_count: 240
-    comments_count: 6
-    window_median: 37.0
-    window_size: 59
-  media_path: media/2023-01-04-18019218478482873.mp4
