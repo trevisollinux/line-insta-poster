@@ -230,9 +230,10 @@ de runner em repo público — a medição de fila 0s desmentiu.
 **Consequências que já estão no código:**
 
 - Os horários do cron são de **disparo**, não de publicação. Estão adiantados
-  ~4h: `34 11 * * *` (08h34 BRT) e `34 15 * * *` (12h34 BRT), para o story sair
-  entre 11h54-14h e 15h54-18h — os dois dentro da tarde, que é a faixa que
-  rende. A agenda anterior (13h34 e 17h34) jogava o segundo para 20h54-23h.
+  ~4h: `44 11`, `44 15` e `44 19` UTC (08h44, 12h44 e 16h44 BRT), para o story
+  sair entre 12h04-14h08, 16h04-18h08 e 20h04-22h08. Desde 02/12 a regra é
+  três por dia, só entre 12h e meia-noite, garantida pela trava `janela: '12-24'`
+  no publish (a agenda é só a mira).
 - **As 4h entre um disparo e outro são requisito, não estética.** A dispersão
   da entrega é de 2h04; com intervalo menor, o segundo story pode sair antes do
   primeiro — e a ordem importa, porque o segundo do dia fica em ~84% do

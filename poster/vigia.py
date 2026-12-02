@@ -38,10 +38,40 @@ BRT_OFFSET = -3  # America/Sao_Paulo, fixo desde 2019
 # toa é alarme que ninguém lê.
 #
 # 5h30 cobre o pior atraso observado e ainda avisa a tempo de fazer algo: com a
-# agenda de 08h34 e 12h34, o primeiro é cobrado às 14h04 e o segundo às 18h04.
+# agenda de 08h44, 12h44 e 16h44, são cobrados às 14h14, 18h14 e 22h14.
 # A margem sobre o pior caso é de 6 minutos — se um atraso maior aparecer, o
 # número a mexer é este, não a agenda.
 TOLERANCIA_MIN = 330
+
+# Stories automáticos por dia — tem de bater com os crons de
+# publicar-stories-auto.yml (há teste ligando os dois).
+STORIES_POR_DIA = 3
+
+# Faixa do dia em que story pode ir ao ar, em hora local: das 12h à meia-noite.
+# Os crons são escolhidos para cair aqui, mas o atraso do agendador não é
+# garantido — a trava no publish é o que torna a faixa uma regra.
+JANELA_STORIES = "12-24"
+
+
+def ler_janela(texto: str) -> tuple[int, int]:
+    """'12-24' → (12, 24). Fim exclusivo: 24 vale até 23h59."""
+    try:
+        inicio, fim = (int(p) for p in texto.split("-", 1))
+    except ValueError as exc:
+        raise ValueError(f"janela inválida: {texto!r} (use algo como 12-24)") from exc
+    if not (0 <= inicio < fim <= 24):
+        raise ValueError(f"janela inválida: {texto!r} (use algo como 12-24)")
+    return inicio, fim
+
+
+def minutos_ate_a_janela(agora: datetime, inicio: int, fim: int) -> int | None:
+    """0 = dentro da janela; N = abre em N minutos; None = já fechou hoje."""
+    if agora.hour >= fim:
+        return None
+    if agora.hour >= inicio:
+        return 0
+    abre = agora.replace(hour=inicio, minute=0, second=0, microsecond=0)
+    return max(1, -(-int((abre - agora).total_seconds()) // 60))
 
 
 @dataclass(frozen=True)
@@ -126,13 +156,13 @@ def publicados_hoje(
     return total
 
 
-# Quando avisar que a fila está acabando. Dois stories por dia, então 4 itens
+# Quando avisar que a fila está acabando. Três stories por dia, então 6 itens
 # são 2 dias de folga — tempo de a Lélia subir fotos antes do silêncio.
 #
 # Avisar com a fila já vazia seria avisar depois do problema: o vigia normal
 # faz isso, e todo dia, uma issue por dia, até alguém abastecer. Este aviso
 # existe para essa sequência de issues nunca começar.
-MINIMO_NA_FILA = 4
+MINIMO_NA_FILA = 6
 
 
 @dataclass(frozen=True)
@@ -146,7 +176,7 @@ class Estoque:
         return self.restantes > self.minimo
 
 
-def avaliar_fila(itens, publicados, *, minimo: int = MINIMO_NA_FILA, por_dia: int = 2) -> Estoque:
+def avaliar_fila(itens, publicados, *, minimo: int = MINIMO_NA_FILA, por_dia: int = STORIES_POR_DIA) -> Estoque:
     """Quantos itens ainda podem ser publicados.
 
     A conta de elegibilidade vem de `selection`, a mesma que o publish usa.
@@ -172,7 +202,7 @@ def titulo_fila(estoque: Estoque, agora: datetime) -> str:
 def relatorio_fila_markdown(estoque: Estoque) -> str:
     return (
         f"Restam **{estoque.restantes}** foto(s) na fila de stories — cerca de "
-        f"**{estoque.dias:.1f} dia(s)** no ritmo de dois por dia.\n\n"
+        f"**{estoque.dias:.1f} dia(s)** no ritmo de {STORIES_POR_DIA} por dia.\n\n"
         "Quando a fila zerar, o vigia passa a abrir uma issue por dia dizendo "
         "que o story não saiu. Este aviso existe para essa sequência não "
         "começar.\n\n"

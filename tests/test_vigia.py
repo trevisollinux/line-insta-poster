@@ -2,7 +2,7 @@
 import os
 import tempfile
 import unittest
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timedelta, timezone
 
 from tests.support import FakeClient  # noqa: F401  (garante o sys.path do pacote)
 
@@ -262,7 +262,7 @@ class EstoqueDaFilaTest(unittest.TestCase):
 
         self.assertFalse(estoque.ok)
         self.assertEqual(estoque.restantes, 3)
-        self.assertAlmostEqual(estoque.dias, 1.5)
+        self.assertAlmostEqual(estoque.dias, 3 / vigia.STORIES_POR_DIA)
 
     def test_fila_folgada_fica_quieta(self):
         self.assertTrue(vigia.avaliar_fila(self._itens(8), [], minimo=4).ok)
@@ -339,3 +339,33 @@ class EnsaioTest(unittest.TestCase):
 
         self.assertTrue(real.ok)
         self.assertFalse(real.teste)
+
+
+class JanelaTest(unittest.TestCase):
+    """Story só de 12h à meia-noite."""
+
+    FUSO = timezone(timedelta(hours=-3))
+
+    def _as(self, hora, minuto=0):
+        return datetime(2026, 12, 2, hora, minuto, tzinfo=self.FUSO)
+
+    def test_le_a_faixa(self):
+        self.assertEqual(vigia.ler_janela("12-24"), (12, 24))
+
+    def test_faixa_invalida_e_recusada(self):
+        for texto in ("", "12", "24-12", "x-y", "0-25"):
+            with self.subTest(texto=texto):
+                with self.assertRaises(ValueError):
+                    vigia.ler_janela(texto)
+
+    def test_dentro_da_janela(self):
+        for hora, minuto in ((12, 0), (15, 30), (23, 59)):
+            with self.subTest(hora=hora):
+                self.assertEqual(vigia.minutos_ate_a_janela(self._as(hora, minuto), 12, 24), 0)
+
+    def test_antes_da_janela_diz_quanto_falta(self):
+        self.assertEqual(vigia.minutos_ate_a_janela(self._as(11, 15), 12, 24), 45)
+        self.assertEqual(vigia.minutos_ate_a_janela(self._as(2, 0), 12, 24), 600)
+
+    def test_depois_do_fim_fecha(self):
+        self.assertIsNone(vigia.minutos_ate_a_janela(self._as(23, 0), 12, 23))

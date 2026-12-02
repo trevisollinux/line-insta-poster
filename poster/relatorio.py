@@ -15,6 +15,8 @@ import statistics
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
+from . import vigia
+
 BRT_OFFSET = -3
 
 
@@ -256,6 +258,7 @@ def markdown(resumo: Resumo) -> str:
         "### A fila",
         "",
         f"Restam **{resumo.fila_restante}** foto(s) — cerca de "
-        f"**{resumo.fila_restante / 2:.1f} dia(s)** no ritmo de dois por dia.",
+        f"**{resumo.fila_restante / vigia.STORIES_POR_DIA:.1f} dia(s)** no ritmo de "
+        f"{vigia.STORIES_POR_DIA} por dia.",
     ]
     return "\n".join(linhas) + "\n"

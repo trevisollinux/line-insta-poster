@@ -48,6 +48,10 @@ on:
         description: 'publicar este id da fila (vazio = escolha normal)'
         type: string
         default: ''
+      janela:
+        description: 'só publica nesta faixa de hora de Brasília, ex. 12-24 (vazio = qualquer)'
+        type: string
+        default: ''
   workflow_call:
     inputs:
       dry_run:
@@ -69,6 +73,9 @@ on:
         type: string
         default: '0'
       item_id:
+        type: string
+        default: ''
+      janela:
         type: string
         default: ''
 
@@ -113,6 +120,7 @@ jobs:
             --max-por-dia "${{ inputs.max_por_dia || '0' }}" \
             --repetir-apos-dias "${{ inputs.repetir_apos_dias || '0' }}" \
             --item "${{ inputs.item_id || '' }}" \
+            --janela "${{ inputs.janela || '' }}" \
             --queue "${{ inputs.queue || 'queue/posts.yaml' }}"
           codigo=$?
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
