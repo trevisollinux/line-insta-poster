@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T15:02:51+00:00",
+  "updated_at": "2026-12-03T17:32:48+00:00",
   "published": [
     {
       "item_id": "teste-stories-line-baguete",
@@ -1489,6 +1489,16 @@
       "media_type": "STORIES",
       "published_at": "2026-12-03T15:02:51+00:00",
       "permalink": "https://www.instagram.com/stories/line_store/4044064735309330005",
+      "tipo": "",
+      "cta": ""
+    },
+    {
+      "item_id": "2026-12-03-2-20261202-212044-0001-1obqpM",
+      "media_id": "18101233103667562",
+      "container_id": "18660694594043967",
+      "media_type": "STORIES",
+      "published_at": "2026-12-03T17:32:47+00:00",
+      "permalink": "https://www.instagram.com/stories/line_store/4044140696433082683",
       "tipo": "",
       "cta": ""
     }
