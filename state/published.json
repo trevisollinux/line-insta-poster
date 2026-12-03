@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T16:34:59+00:00",
+  "updated_at": "2026-12-03T15:02:51+00:00",
   "published": [
     {
       "item_id": "teste-stories-line-baguete",
@@ -1479,6 +1479,16 @@
       "media_type": "STORIES",
       "published_at": "2026-12-02T16:34:58+00:00",
       "permalink": "https://www.instagram.com/stories/line_store/4043386796729306251",
+      "tipo": "",
+      "cta": ""
+    },
+    {
+      "item_id": "2026-12-02-line-reels-efeitos-sem-linha-1_hQV7",
+      "media_id": "18041600930652369",
+      "container_id": "18660661681043967",
+      "media_type": "STORIES",
+      "published_at": "2026-12-03T15:02:51+00:00",
+      "permalink": "https://www.instagram.com/stories/line_store/4044064735309330005",
       "tipo": "",
       "cta": ""
     }
