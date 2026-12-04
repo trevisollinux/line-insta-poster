@@ -1,10 +1,5 @@
 {
   "falhas": {
-    "2026-12-02-cymera-20261124-214435-1ifaPw": {
-      "em": "2026-12-03T15:00:27+00:00",
-      "tentativas": 1,
-      "ultimo_erro": "item '2026-12-02-cymera-20261124-214435-1ifaPw' não publicado: POST /17841401318995903/media_publish → HTTP 400: The requested resource does not exist (code=24, subcode=2207006)"
-    },
     "2026-12-02-video-20261201-213033-1OUh8f": {
       "em": "2026-12-03T15:01:39+00:00",
       "tentativas": 1,
@@ -16,6 +11,6 @@
       "ultimo_erro": "container 18660694429043967 terminou como ERROR. Error: Media upload has failed with error code 2207076"
     }
   },
-  "updated_at": "2026-12-03T20:19:56+00:00",
+  "updated_at": "2026-12-04T19:54:51+00:00",
   "version": 1
 }
