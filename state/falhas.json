@@ -1,11 +1,11 @@
 {
   "falhas": {
     "2026-12-03-bolsa-coracao-video-4k-1DcuWQ": {
-      "em": "2026-12-03T17:32:37+00:00",
-      "tentativas": 1,
-      "ultimo_erro": "container 18660694429043967 terminou como ERROR. Error: Media upload has failed with error code 2207076"
+      "em": "2026-12-05T02:05:29+00:00",
+      "tentativas": 2,
+      "ultimo_erro": "container 18661030087043967 terminou como ERROR. Error: Media upload has failed with error code 2207076"
     }
   },
-  "updated_at": "2026-12-04T22:46:15+00:00",
+  "updated_at": "2026-12-05T02:05:40+00:00",
   "version": 1
 }
