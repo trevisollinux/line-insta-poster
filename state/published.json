@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T22:28:48+00:00",
+  "updated_at": "2026-12-06T01:13:50+00:00",
   "published": [
     {
       "item_id": "teste-stories-line-baguete",
@@ -1561,6 +1561,16 @@
       "permalink": "https://www.instagram.com/stories/line_store/4045739232173411470",
       "tipo": "",
       "cta": ""
+    },
+    {
+      "item_id": "2026-09-23-img-20260923-161137-1vsjqy",
+      "media_id": "18102907676096148",
+      "container_id": "18661261225043967",
+      "media_type": "STORIES",
+      "published_at": "2026-12-06T01:13:50+00:00",
+      "permalink": "https://www.instagram.com/stories/line_store/4045822292420122233",
+      "tipo": "",
+      "cta": "Toque em @line_store e veja as cores"
     }
   ]
 }
