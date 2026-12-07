@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T22:30:30+00:00",
+  "updated_at": "2026-12-07T01:30:47+00:00",
   "published": [
     {
       "item_id": "teste-stories-line-baguete",
@@ -1591,6 +1591,16 @@
       "permalink": "https://www.instagram.com/stories/line_store/4046464339599342160",
       "tipo": "",
       "cta": "Responda este story ↓"
+    },
+    {
+      "item_id": "2026-12-06-cymera-20261205-203821-1rnHmn",
+      "media_id": "18126371270067897",
+      "container_id": "18661533091043967",
+      "media_type": "STORIES",
+      "published_at": "2026-12-07T01:30:47+00:00",
+      "permalink": "https://www.instagram.com/stories/line_store/4046555096595201343",
+      "tipo": "",
+      "cta": ""
     }
   ]
 }
