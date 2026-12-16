@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T20:27:01+00:00",
+  "updated_at": "2026-12-16T22:48:57+00:00",
   "published": [
     {
       "item_id": "teste-stories-line-baguete",
@@ -1679,6 +1679,16 @@
       "media_type": "STORIES",
       "published_at": "2026-12-16T20:27:00+00:00",
       "permalink": "https://www.instagram.com/stories/line_store/4053649960654062332",
+      "tipo": "",
+      "cta": ""
+    },
+    {
+      "item_id": "2026-12-08-model-animating-in-fashion-campaign-5f3ab525-1SZnua",
+      "media_id": "17874444645692646",
+      "container_id": "18665869549043967",
+      "media_type": "STORIES",
+      "published_at": "2026-12-16T22:48:57+00:00",
+      "permalink": "https://www.instagram.com/stories/line_store/4053721446613530144",
       "tipo": "",
       "cta": ""
     }
