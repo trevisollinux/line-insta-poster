@@ -155,6 +155,41 @@ jobs:
           echo "::error::publiquei mas não consegui gravar state/published.json"
           exit 1
 
+      - name: Preparar a foto da próxima repetição
+        # Faz sozinho o que era feito à mão e esquecido: abrir a foto, dar uma
+        # editada mínima e exportar de novo, sem metadado. O story que acabou
+        # de sair ganha uma variante nova, que é o que vai ao ar na próxima vez
+        # que ele repetir — o Instagram não recebe o mesmo arquivo duas vezes.
+        # Ver poster/variante.py.
+        #
+        # Falha aqui não derruba a publicação, que já aconteceu: o item só
+        # repete com o arquivo de antes, e a próxima execução tenta de novo.
+        if: >-
+          steps.publicar.outputs.codigo == '0' && inputs.dry_run != 'true'
+          && inputs.queue == 'queue/stories.yaml'
+        run: |
+          set +e
+          python -m poster.cli stories-variante --repo "$GITHUB_REPOSITORY"
+          codigo=$?
+          if [ "$codigo" = "1" ]; then
+            echo "::warning::não gerei a variante — o story repete com a foto de antes"
+          fi
+
+          git add -A -- media/stories-variantes/ media/stories-cta/ queue/stories.yaml
+          if git diff --cached --quiet; then
+            echo "nada novo"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: variante nova do story para a próxima repetição'
+          for tentativa in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep $((tentativa * 5))
+          done
+          echo "::warning::não consegui gravar a variante — tenta de novo na próxima"
+          exit 0
+
       - name: Capturar o ponto zero da curva
         # O coletor de hora em hora entrega ~25% das ocorrências, então a
         # primeira leitura de um story pode chegar horas depois de ele ir ao

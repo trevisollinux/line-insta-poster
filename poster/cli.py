@@ -10,6 +10,7 @@ Comandos
   reel-metrics   guarda views, alcance e visitas ao perfil dos Reels recentes
   watch-stories  avisa quando o dia passou sem o story esperado
   stories-cta    grava na imagem o CTA escrito em queue/stories.yaml
+  stories-variante  foto nova e sem metadado para o story que já saiu
   dm-validar     valida dm/fluxos.yaml (respostas automáticas no direct)
   dm-simular     mostra o que o bot de DM responderia, sem rede
   dm-exportar    gera o JSON dos fluxos para o Cloudflare Worker
@@ -798,6 +799,50 @@ def cmd_stories_cta(args: argparse.Namespace) -> int:
     return EXIT_FAIL if resultado.falhas else EXIT_OK
 
 
+def cmd_stories_variante(args: argparse.Namespace) -> int:
+    """Gera foto nova (editada e sem metadado) para cada story que já saiu."""
+    from . import variante as variante_mod
+
+    repo = args.repo or env_str("GITHUB_REPOSITORY") or "trevisollinux/line-insta-poster"
+
+    def ler_origem(url: str) -> bytes:
+        # Arquivo deste repositório lê do disco: o jsDelivr pode ainda não ter
+        # o arquivo que acabou de ser commitado.
+        marca = f"/{repo}@"
+        if marca in url:
+            local = os.path.join(args.raiz, url.split(marca, 1)[1].split("/", 1)[1])
+            if os.path.exists(local):
+                with open(local, "rb") as handle:
+                    return handle.read()
+        pedido = urllib.request.Request(url, headers={"User-Agent": "line-insta-poster"})
+        with urllib.request.urlopen(pedido, timeout=60) as resposta:
+            return resposta.read()
+
+    itens = inbox_mod.load_drafts(args.queue)
+    resultado = variante_mod.aplicar(
+        itens,
+        state.load_state(args.state),
+        ler_origem=ler_origem,
+        raiz=args.raiz,
+        repo=repo,
+        branch=args.branch,
+        agora=datetime.now(timezone.utc),
+    )
+    if resultado.geradas:
+        inbox_mod.write_drafts(itens, args.queue)
+
+    linhas = [f"variantes novas: {len(resultado.geradas)} · falhas: {len(resultado.falhas)}"]
+    linhas += [f"- nova: {i}" for i in resultado.geradas]
+    linhas += [f"- FALHOU {f}" for f in resultado.falhas]
+    print("\n".join(linhas))
+    write_summary("\n".join(linhas) + "\n")
+
+    queue_file.load_queue(args.queue)
+    if resultado.falhas:
+        return EXIT_FAIL
+    return EXIT_OK if resultado.geradas else EXIT_NOTHING
+
+
 def cmd_inbox(args: argparse.Namespace) -> int:
     """Importa o que a curadoria humana largou na pasta do Drive."""
     webhook = env_str("IG_ALERT_WEBHOOK")
@@ -1284,6 +1329,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     stories_cta.add_argument("--forcar", action="store_true", help="gera tudo de novo")
     stories_cta.set_defaults(func=cmd_stories_cta)
+
+    variante = sub.add_parser(
+        "stories-variante",
+        help="foto nova, editada e sem metadado, para cada story que já saiu",
+    )
+    variante.add_argument("--queue", default=inbox_mod.DRAFTS_PATH)
+    variante.add_argument("--state", default=state.STATE_PATH)
+    variante.add_argument("--raiz", default=REPO_ROOT, help="raiz deste repositório")
+    variante.add_argument("--repo", default="", help="owner/repo que serve as imagens")
+    variante.add_argument("--branch", default="main")
+    variante.set_defaults(func=cmd_stories_variante)
 
     inbox = sub.add_parser("inbox", help="importa fotos novas da pasta do Drive")
     inbox.add_argument("--folder-id", default="", help="pasta do Drive (ou GDRIVE_FOLDER_ID)")
