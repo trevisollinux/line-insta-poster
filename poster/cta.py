@@ -361,6 +361,7 @@ def aplicar(
         anterior = _arquivo_gerado(item, raiz)
         if item.get("cta") is None:
             if item.get("url_original"):
+                _soltar_variante(item, raiz)
                 item["url"] = item.pop("url_original")
                 item.pop("cta_render", None)
                 _apagar(anterior)
@@ -387,6 +388,7 @@ def aplicar(
             handle.write(imagem)
         if anterior and os.path.abspath(anterior) != os.path.abspath(caminho):
             _apagar(anterior)
+        _soltar_variante(item, raiz)
         item["url_original"] = origem
         item["url"] = public_url(repo, branch, f"{DESTINO_SUBDIR}/{nome}")
         item["cta_render"] = assinatura
@@ -395,9 +397,25 @@ def aplicar(
     return Resultado(gerados, mantidos, removidos, falhas)
 
 
+def _soltar_variante(item: dict, raiz: str) -> None:
+    """A `url` vai mudar por aqui: a variante de repetição deixa de valer.
+
+    O arquivo novo (CTA redesenhado ou foto original) é outro arquivo de
+    qualquer jeito; a próxima variante sai dele depois que ele for ao ar.
+    """
+    from .variante import _caminho_variante
+
+    _apagar(_caminho_variante(item, raiz))
+    for chave in ("variante_de", "variante_em", "variante_n"):
+        item.pop(chave, None)
+
+
 def _arquivo_gerado(item: dict, raiz: str) -> str:
     """Caminho local da imagem com CTA que o item usa hoje, se for nossa."""
     url = str(item.get("url") or "")
+    # Story repetido aponta para a variante; o CTA desenhado é a base dela.
+    if item.get("variante_de") and "/media/stories-variantes/" in url:
+        url = str(item["variante_de"])
     marca = f"/{DESTINO_SUBDIR}/"
     if not item.get("url_original") or marca not in url:
         return ""

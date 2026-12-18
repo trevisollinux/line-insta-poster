@@ -324,6 +324,14 @@ com cara de reprise. Com o acervo de 46 fotos e 3 stories por dia, 21 dias fica
 além do limite — dias sem foto nova elegível podem sair sem story automático.
 Para mudar o intervalo, troque o número nos dois workflows. Para desligar, `'0'`.
 
+
+**Repetição nunca manda o mesmo arquivo.** Depois que um story sai, o publish
+gera uma variante da foto: recorte de 1-2,5%, brilho/contraste/saturação ±3% e
+JPEG reexportado sem metadado (EXIF, XMP, miniatura). A `url` do item passa a
+apontar para ela (`media/stories-variantes/`), e a foto de partida fica em
+`variante_de` — cada repetição sai da base, não da variante anterior. É a
+"editada e exporta de novo" que era feita à mão. Vídeo fica de fora. Para
+gerar na mão: `python -m poster.cli stories-variante`.
 ### Testar o alarme
 
 Actions → *Vigia dos stories* → *Run workflow* → **simular: true**. Abre uma
